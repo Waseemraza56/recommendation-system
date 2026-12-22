@@ -1,0 +1,23 @@
+# Virtual environment (too big; anyone can recreate it)
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Data: download instructions will be in data/README.md
+data/raw/
+data/processed/
+
+# Model files: rebuilt by running python main.py
+models/*.pkl
+
+# Secrets: NEVER upload API keys
+.streamlit/secrets.toml
+.env
+
+# Test cache
+.pytest_cache/
