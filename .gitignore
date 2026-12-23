@@ -21,3 +21,4 @@ models/*.pkl
 
 # Test cache
 .pytest_cache/
+notebooks/practice_output/
