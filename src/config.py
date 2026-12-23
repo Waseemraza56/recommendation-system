@@ -7,6 +7,8 @@ DATA_DIR =PROJECT_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 RAW_MOVIES_DIR =RAW_DIR / "movies"
 RAW_BOOKS_DIR = RAW_DIR / "books"
+MOVIES_FILE = RAW_MOVIES_DIR / "tmdb_5000_movies.csv"
+CREDITS_FILE = RAW_MOVIES_DIR / "tmdb_5000_credits.csv"
 PROCESSED_DIR = DATA_DIR / "processed"
 
 #  _ _ _ _Model folder _ _ _ _
