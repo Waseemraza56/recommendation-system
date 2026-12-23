@@ -9,6 +9,9 @@ RAW_MOVIES_DIR =RAW_DIR / "movies"
 RAW_BOOKS_DIR = RAW_DIR / "books"
 MOVIES_FILE = RAW_MOVIES_DIR / "tmdb_5000_movies.csv"
 CREDITS_FILE = RAW_MOVIES_DIR / "tmdb_5000_credits.csv"
+BOOKS_FILE = RAW_BOOKS_DIR / "books.csv"
+BOOK_TAGS_FILE = RAW_BOOKS_DIR / "book_tags.csv"
+TAGS_FILE = RAW_BOOKS_DIR / "tags.csv"
 PROCESSED_DIR = DATA_DIR / "processed"
 
 #  _ _ _ _Model folder _ _ _ _
