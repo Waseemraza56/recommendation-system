@@ -55,6 +55,7 @@ SAME_TAG = {
     "sci-fi": "science-fiction",
     "scifi": "science-fiction",
     "dystopian": "dystopia",
+        "classic": "classics",
 }
 
 
