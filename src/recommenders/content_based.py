@@ -20,7 +20,7 @@ class ContentBasedRecommender(BaseRecommender):
 
         self.position = {}
         for i, title in enumerate(self.items["title"]):
-            self.position.setdefault(title.lower(), i)
+            self.position.setdefault(title.strip().lower(), i)
         return self
 
     def recommend(self, title, k=TOP_K):

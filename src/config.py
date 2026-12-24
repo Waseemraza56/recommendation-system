@@ -12,6 +12,7 @@ CREDITS_FILE = RAW_MOVIES_DIR / "tmdb_5000_credits.csv"
 BOOKS_FILE = RAW_BOOKS_DIR / "books.csv"
 BOOK_TAGS_FILE = RAW_BOOKS_DIR / "book_tags.csv"
 TAGS_FILE = RAW_BOOKS_DIR / "tags.csv"
+RATINGS_FILE = RAW_BOOKS_DIR / "ratings.csv"
 PROCESSED_DIR = DATA_DIR / "processed"
 
 #  _ _ _ _Model folder _ _ _ _
@@ -21,3 +22,8 @@ MODELS_DIR = PROJECT_ROOT / "models"
 TOP_K = 10          # how many recommendations to show the user
 N_NEIGHBOURS = 20   # how many similar items to store per item
 RANDOM_STATE = 42   # fixed seed so results are reproducible
+
+def load_ratings():
+    """Return one rating per user and book."""
+    ratings = read_csv_safely(RATINGS_FILE)
+    return ratings.drop_duplicates(["user_id", "book_id"])

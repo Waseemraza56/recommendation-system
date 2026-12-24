@@ -2,7 +2,10 @@
 
 import pandas as pd
 
-from src.config import BOOK_TAGS_FILE, BOOKS_FILE, CREDITS_FILE, MOVIES_FILE, TAGS_FILE
+from src.config import (
+    BOOK_TAGS_FILE, BOOKS_FILE, CREDITS_FILE, MOVIES_FILE, RATINGS_FILE, TAGS_FILE
+)
+
 
 
 def read_csv_safely(path):
@@ -31,3 +34,8 @@ def load_book_tags():
     book_tags = read_csv_safely(BOOK_TAGS_FILE).drop_duplicates()
     tags = read_csv_safely(TAGS_FILE)
     return book_tags.merge(tags, on="tag_id", how="left", validate="many_to_one")
+
+def load_ratings():
+    """Return one rating per user and book."""
+    ratings = read_csv_safely(RATINGS_FILE)
+    return ratings.drop_duplicates(["user_id", "book_id"])

@@ -46,3 +46,9 @@ def test_unknown_title_raises_error(items):
 def test_one_vote_does_not_win(items):
     result = PopularityRecommender("rating", "votes").fit(items).recommend(k=1)
     assert result["title"].iloc[0] == "Space One"
+
+def test_title_with_extra_space_is_found(items):
+    items.loc[0, "title"] = "Space One "
+    result = ContentBasedRecommender().fit(items).recommend("Space One ")
+    assert result["title"].iloc[0] == "Space Two"
+    
