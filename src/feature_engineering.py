@@ -20,3 +20,19 @@ def add_movie_tags(movies):
     movies = movies.copy()
     movies["tags"] = movies.apply(build_movie_tags, axis=1)
     return movies
+
+
+
+def build_book_tags(book):
+    """Combine the title, genres and authors of one book into one text."""
+    names = book["genres"] + book["authors"]
+    parts = [book["title"].lower()]
+    parts += [join_name(name) for name in names]
+    return " ".join(parts)
+
+
+def add_book_tags(books):
+    """Return a copy of the table with a new 'tags' column."""
+    books = books.copy()
+    books["tags"] = books.apply(build_book_tags, axis=1)
+    return books
