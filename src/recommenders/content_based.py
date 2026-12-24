@@ -13,7 +13,8 @@ class ContentBasedRecommender(BaseRecommender):
         matrix = TfidfVectorizer(stop_words="english").fit_transform(self.items["tags"])
 
         # +1 because the closest neighbour of every item is the item itself
-        model = NearestNeighbors(n_neighbors=N_NEIGHBOURS + 1, metric="cosine")
+        n_neighbors = min(N_NEIGHBOURS + 1, len(self.items))
+        model = NearestNeighbors(n_neighbors=n_neighbors, metric="cosine")
         distances, self.neighbours = model.fit(matrix).kneighbors(matrix)
         self.scores = 1 - distances
 
