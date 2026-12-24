@@ -1,5 +1,6 @@
 import pandas as pd
 import pytest
+from src.recommenders.collaborative import CollaborativeRecommender
 
 from src.recommenders.content_based import ContentBasedRecommender
 from src.recommenders.popularity import PopularityRecommender
@@ -51,4 +52,13 @@ def test_title_with_extra_space_is_found(items):
     items.loc[0, "title"] = "Space One "
     result = ContentBasedRecommender().fit(items).recommend("Space One ")
     assert result["title"].iloc[0] == "Space Two"
+
+def test_books_with_same_readers_are_similar():
+    books = pd.DataFrame({"id": [1, 2, 3], "title": ["Dune", "Foundation", "Twilight"]})
+    ratings = pd.DataFrame(
+        {"user_id": [1, 1, 2, 2, 3], "book_id": [1, 2, 1, 2, 3], "rating": [5, 4, 4, 5, 5]}
+    )
+    result = CollaborativeRecommender().fit(books, ratings).recommend("Dune")
+    assert result["title"].iloc[0] == "Foundation"
+    
     
