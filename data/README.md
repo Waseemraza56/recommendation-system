@@ -5,12 +5,12 @@ The raw datasets are not included in this repository. Download them and place th
 ## Movies: TMDB 5000 Movie Dataset
 
 - Source: https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata
-- - License: Other. No specific license is named; TMDB terms of use apply.
+- License: Other. No specific license is named; TMDB terms of use apply.
 - Credit: This product uses the TMDb API but is not endorsed or certified by TMDb.
 
 ## Books: goodbooks-10k
 
-https://www.kaggle.com/datasets/zygmunt/goodbooks-10k
+- Source: https://www.kaggle.com/datasets/zygmunt/goodbooks-10k
 - License: CC BY-SA 4.0
 
 ## Folder layout
