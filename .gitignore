@@ -12,9 +12,6 @@ __pycache__/
 data/raw/
 data/processed/
 
-# Model files: rebuilt by running python main.py
-models/*.pkl
-
 # Secrets: NEVER upload API keys
 .streamlit/secrets.toml
 .env
