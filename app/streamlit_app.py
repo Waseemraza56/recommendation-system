@@ -40,6 +40,10 @@ def show_section(name):
         with st.spinner("Loading posters..."):
             results = add_posters(results)
     show_cards(results)
+    
+    if title is not None and "readers" in recommenders:
+        st.subheader("Readers also liked")
+        show_cards(recommenders["readers"].recommend(title, k=5))
 
 
 
